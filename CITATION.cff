@@ -10,7 +10,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-1416-6277"
 title: "Bipartite entanglement harvesting with multiple detectors (Mathematica notebooks)"
 version: 2.0.0
-date-released: 2026-12-02
+date-released: 2026-12-03
 doi: 10.5281/zenodo.19609180
 url: "https://github.com/sansalv/bipartite-entanglement-harvesting-with-multiple-detectors"
 license: MIT

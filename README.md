@@ -53,13 +53,15 @@ The following errors in Phys. Rev. D 114, 125009 (2026) do not affect any result
 
 ## Supplementary material
 
-The animation shows the three-detector leading-order negativity as the energy gap is varied (click for the video). `supplementary/cp_switching_animated.mp4` shows the comparison of Fig. 14 as the differentiability class $\delta$ of the compactified polynomial switching is varied.
+The animations are made by the two "Extra" animation cells of `main_analysis.nb`. Click a preview for the video.
 
-<p align="center">
-  <a href="supplementary/three_detectors_gaussian_animated_fast.mp4">
-    <img src="supplementary/three_detectors_gaussian_animated_fast.gif" width="400">
-  </a>
-</p>
+**Three detectors:** the leading-order negativity $\tilde{\mathcal N}^{(2)}$ (as in Fig. 3) as the energy gap varies over $\Omega T = 19$–$30$, on a fixed logarithmic color scale. Gray means no harvesting.
+
+<p align="center"><a href="supplementary/three_detectors_animated.mp4"><img src="supplementary/three_detectors_animated.gif" width="400"></a></p>
+
+**Compactified polynomial switching:** the comparison of Fig. 14 as the differentiability class $\delta$ varies from 0 to 30.
+
+<p align="center"><a href="supplementary/cp_switching_animated.mp4"><img src="supplementary/cp_switching_animated.gif" width="700"></a></p>
 
 ## Citation
 
