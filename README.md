@@ -1,39 +1,86 @@
 # Bipartite entanglement harvesting with multiple detectors
 
-This repository contains Mathematica notebooks used in the numerical analysis of the paper *Bipartite entanglement harvesting with multiple Unruh–DeWitt detectors* ([arXiv:2604.13869](https://arxiv.org/abs/2604.13869)).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19609180.svg)](https://doi.org/10.5281/zenodo.19609180)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+This repository contains the Mathematica notebooks for the numerical and analytical results of
+
+> S. Salomaa, E. Keski-Vakkuri, and S. Nadal-Gisbert, *Bipartite entanglement harvesting with multiple detectors*,
+> [Phys. Rev. D **114**, 125009 (2026)](https://doi.org/10.1103/h3tq-g5bk), [arXiv:2604.13869](https://arxiv.org/abs/2604.13869).
 
 ## Contents
 
-- `main_analysis.nb`: Numerical study of bipartite entanglement harvesting with multiple Unruh–DeWitt detectors.
-- `eigenvalue_solver.nb`: Complementary notebook for deriving closed-form expressions for the negativity in selected configurations.
+| File | Description |
+|---|---|
+| `main_analysis.nb` | Numerical analysis: detector density-matrix elements, leading-order negativities, optimal detector configurations, and all figures and tabulated values of the paper. |
+| `eigenvalue_solver.nb` | Symbolic verification of the closed-form eigenvalues used for the leading-order negativity (Eqs. (42)–(43) and (46)–(51)). |
+| `supplementary/` | Animations of the leading-order negativity as the detector energy gap or the switching function is varied. |
+| `CHANGELOG.md` | Changes between versions. |
 
-## Physical context
+The section titles in `main_analysis.nb` give the corresponding sections, equations and figures of the paper:
 
-We study bipartite entanglement harvesting from the quantum vacuum of a massless scalar field between two subsystems, each composed of a finite number of Unruh-DeWitt detectors. Using perturbation theory, we show that the leading-order negativity is fully determined by a submatrix of the reduced density matrix, with the submatrix dimension scaling only linearly with the number of detectors.
+| Paper | Notebook section |
+|---|---|
+| Fig. 2, Eqs. (40)–(41) | Two detectors |
+| Figs. 3–5, Eqs. (42)–(44) | Three detectors AA\|B |
+| Figs. 6–7, Eqs. (45)–(53) | Four detectors AA\|BB |
+| Fig. 8, Eqs. (54)–(55) | Four detectors AAA\|B |
+| Fig. 9 | System size scale comparison |
+| Figs. 10–12, App. D | Alternative linear chain |
+| Figs. 13–14 | Comparison of results between different switching functions |
+| Fig. 15, Table I | Matrix elements (App. C) and the "Error estimates" subsections |
 
-Within this framework, we analyze how the detectors' spatial arrangement influences harvesting. For all three-detector configurations and several symmetric four-detector configurations, we derive analytic expressions for the negativity and identify the configurations that maximize it. For a linear chain, we find that the harvested entanglement scales linearly with the number of detectors. These results clarify how to arrange multiple detectors to optimize harvesting and show that increasing their number broadens the ranges of energy gaps and separations over which entanglement can be extracted from the field.
+## Requirements
+
+- Wolfram Mathematica 14 or newer (tested with 15.0).
+- The [MaTeX](https://github.com/szhorvat/MaTeX) package (installed on first use) and a LaTeX installation, used for the plot labels.
+
+## Usage
+
+1. Open `main_analysis.nb` and evaluate the initialization cells (*Evaluation > Evaluate Initialization Cells*).
+2. In the section "Define the setup", choose `switchingType`: `"Gaussian"` for Secs. III B–III E, or `"TruncatedGaussian"` / `"CompactifiedPolynomial"` for Sec. III F. Re-evaluate the initialization cells after a change.
+3. Evaluate the section of interest. Figures are saved to a folder `figures/` next to the notebook.
+
+Cells marked "Extra" are auxiliary checks and are not needed for the figures. Evaluating the whole notebook with Gaussian switching takes about 35 minutes with 14 parallel kernels; most of this is the 2–50 detector chain of Fig. 12.
+
+## Corrections to the published article
+
+The following errors in Phys. Rev. D 114, 125009 (2026) do not affect any result. The notebooks use the correct expressions.
+
+- **Eq. (49)**: the last term inside the maximum should read $-sr\,X^+_{\sqrt{L^2+x^2}}$.
+- **Table I**: for the AABB configuration, the relative error $|1-\tilde{\mathcal N}^{(2)}_{X_{ij}=X^+_{ij}}/\tilde{\mathcal N}^{(2)}|$ is $10^{-17}$ (not $10^{-13}$), so the bound in the caption is $\le 10^{-17}$.
+- **Appendix D**: the printed index formula holds only for an odd number of detectors $N$. For the labeling of Fig. 16 and any $N$, $k(i,j)=\max\{(i-N_B)-j,\ j-(i-N_B)+1\}$.
 
 ## Supplementary material
 
-Additional material supporting the analysis presented in the paper is provided in the `supplementary` folder. The following animation illustrates bipartite entanglement harvesting for a three-detector configuration with a varying energy gap.
+The animation shows the three-detector leading-order negativity as the energy gap is varied (click for the video). `supplementary/cp_switching_animated.mp4` shows the comparison of Fig. 14 as the differentiability class $\delta$ of the compactified polynomial switching is varied.
 
 <p align="center">
-  <a href="supplementary/demo.mp4">
+  <a href="supplementary/three_detectors_gaussian_animated_fast.mp4">
     <img src="supplementary/three_detectors_gaussian_animated_fast.gif" width="400">
   </a>
 </p>
 
-## Usage
-
-Open the notebooks in Wolfram Mathematica.
-
 ## Citation
 
-If you use these notebooks, please cite the corresponding paper:   [arXiv:2604.13869](https://arxiv.org/abs/2604.13869).
+If you use these notebooks, please cite the paper:
 
-Please also cite this repository using the citation information in `CITATION.cff`.  
+```bibtex
+@article{Salomaa:2026bipartite,
+  author        = {Salomaa, Santeri and Keski-Vakkuri, Esko and Nadal-Gisbert, Sergi},
+  title         = {Bipartite entanglement harvesting with multiple detectors},
+  journal       = {Phys. Rev. D},
+  volume        = {114},
+  number        = {12},
+  pages         = {125009},
+  year          = {2026},
+  doi           = {10.1103/h3tq-g5bk},
+  eprint        = {2604.13869},
+  archivePrefix = {arXiv}
+}
+```
 
-Zenodo archive (all versions): https://doi.org/10.5281/zenodo.19609180
+and the notebooks themselves (see `CITATION.cff`). The Zenodo DOI [10.5281/zenodo.19609180](https://doi.org/10.5281/zenodo.19609180) always resolves to the latest version.
 
 ## License
 

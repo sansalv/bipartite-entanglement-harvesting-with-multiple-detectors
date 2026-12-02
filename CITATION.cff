@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use these notebooks, please cite them as below."
+message: "If you use these notebooks, please cite the paper below and the notebooks."
 type: software
 authors:
   - family-names: "Salomaa"
@@ -9,8 +9,26 @@ authors:
     given-names: "Sergi"
     orcid: "https://orcid.org/0000-0002-1416-6277"
 title: "Bipartite entanglement harvesting with multiple detectors (Mathematica notebooks)"
-version: 1.0.1
-date-released: 2026-04-24
-doi: https://doi.org/10.5281/zenodo.19609180
+version: 2.0.0
+date-released: 2026-12-02
+doi: 10.5281/zenodo.19609180
 url: "https://github.com/sansalv/bipartite-entanglement-harvesting-with-multiple-detectors"
 license: MIT
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Salomaa"
+      given-names: "Santeri"
+      orcid: "https://orcid.org/0009-0008-6473-7593"
+    - family-names: "Keski-Vakkuri"
+      given-names: "Esko"
+    - family-names: "Nadal-Gisbert"
+      given-names: "Sergi"
+      orcid: "https://orcid.org/0000-0002-1416-6277"
+  title: "Bipartite entanglement harvesting with multiple detectors"
+  journal: "Physical Review D"
+  volume: 114
+  issue: 12
+  start: 125009
+  year: 2026
+  doi: 10.1103/h3tq-g5bk
