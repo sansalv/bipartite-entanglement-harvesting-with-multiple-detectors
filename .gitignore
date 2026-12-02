@@ -1,0 +1,6 @@
+# Figures and animation frames exported by main_analysis.nb
+figures/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
