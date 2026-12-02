@@ -3,17 +3,17 @@
 (*** Wolfram Notebook File ***)
 (* http://www.wolfram.com/nb *)
 
-(* CreatedBy='Wolfram 14.1' *)
+(* CreatedBy='Wolfram 15.0' *)
 
 (*CacheID: 234*)
 (* Internal cache information:
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[     67249,       1739]
-NotebookOptionsPosition[     63793,       1666]
-NotebookOutlinePosition[     64225,       1683]
-CellTagsIndexPosition[     64182,       1680]
+NotebookDataLength[     55371,       1429]
+NotebookOptionsPosition[     52801,       1375]
+NotebookOutlinePosition[     53232,       1392]
+CellTagsIndexPosition[     53189,       1389]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -46,8 +46,14 @@ Cell["Eigenvalues of the partially transposed density matrix", "Title",
 3e4b812559ad"],
 
 Cell["\<\
-This is a complementary notebook to the main analysis, solving and verifying \
-the analytical LO negativity formulations.\
+Complementary notebook to main_analysis.nb for S. Salomaa, E. Keski-Vakkuri \
+and S. Nadal-Gisbert, \"Bipartite entanglement harvesting with multiple \
+detectors\", Phys. Rev. D 114, 125009 (2026), doi:10.1103/h3tq-g5bk.
+It verifies the closed-form eigenvalues of the \[Rho]\:0303\:2081 block (Eq. \
+(31)) that give the leading-order negativity: three detectors (Eqs. \
+(42)-(43)) and the symmetric four-detector configurations of Fig. 6 (Eqs. \
+(46)-(51)). Each check returns True (or zeros). The asymmetric 3+1 partition \
+(Eq. (55)) has no compact closed form.\
 \>", "Text",
  CellChangeTimes->{{3.964145158348466*^9, 3.964145194518436*^9}, {
    3.964145616617629*^9, 3.9641456171927357`*^9}, {3.9641457594969788`*^9, 
@@ -76,7 +82,9 @@ the analytical LO negativity formulations.\
 
 Cell[CellGroupData[{
 
-Cell["Verify analytical solutions for the three detectors case", "Section",
+Cell["\<\
+Verify analytical solutions for the three detectors case (Eqs. (42)-(43))\
+\>", "Section",
  CellChangeTimes->{{3.964145158348466*^9, 3.964145194518436*^9}, {
    3.964145616617629*^9, 3.9641456171927357`*^9}, {3.9641457594969788`*^9, 
    3.964145818027458*^9}, {3.964145924667698*^9, 3.9641459429418917`*^9}, {
@@ -101,40 +109,30 @@ Cell["Verify analytical solutions for the three detectors case", "Section",
    3.98523947103423*^9}},ExpressionUUID->"1f824c00-aae2-413d-82e6-\
 92cdc37dcbf3"],
 
-Cell[CellGroupData[{
-
 Cell[BoxData[{
  RowBox[{
   RowBox[{
    RowBox[{"ClearAll", "[", 
     RowBox[{"P", ",", "Xr", ",", "Xl", ",", "Cx", ",", "\[Alpha]", ",", "y"}],
-     "]"}], ";"}], "\[IndentingNewLine]", "\n", 
+     "]"}], ";"}], "\n", "\n", 
   RowBox[{"(*", 
-   RowBox[{"Define", " ", 
-    FormBox[
-     TemplateBox[<|"boxes" -> FormBox[
-         SubscriptBox[
-          OverscriptBox["\[Rho]", "~"], "1"], TraditionalForm], 
-       "errors" -> {}, "input" -> "\\tilde\\rho_1", "state" -> "Boxes"|>,
-      "TeXAssistantTemplate"],
-     TraditionalForm], " ", "block"}], "*)"}]}], "\[IndentingNewLine]", 
+   RowBox[{"Define", " ", "the", " ", 
+    RowBox[{"\[Rho]", "~", "_"}], "1", " ", "block"}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{"M3", "=", 
-    RowBox[{"{", "\[IndentingNewLine]", 
+    RowBox[{"{", "\n", "\t", 
      RowBox[{
       RowBox[{"{", 
        RowBox[{"P", ",", 
         RowBox[{"Conjugate", "[", "Xr", "]"}], ",", 
-        RowBox[{"Conjugate", "[", "Xl", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "Xl", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
        RowBox[{"Xr", ",", "P", ",", 
-        RowBox[{"Conjugate", "[", "Cx", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "Cx", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
-       RowBox[{"Xl", ",", "Cx", ",", "P"}], "}"}]}], "\[IndentingNewLine]", 
-     "}"}]}], ";"}], "\[IndentingNewLine]"}], "\n", 
+       RowBox[{"Xl", ",", "Cx", ",", "P"}], "}"}]}], "\n", "}"}]}], ";"}], 
+  "\n"}], "\n", 
  RowBox[{
   RowBox[{"characteristicEquation", "=", 
    RowBox[{
@@ -142,7 +140,7 @@ Cell[BoxData[{
      RowBox[{"M3", "-", 
       RowBox[{"\[Alpha]", " ", 
        RowBox[{"IdentityMatrix", "[", "3", "]"}]}]}], "]"}], "==", "0"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+  ";"}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{"depressedCubic", "=", 
@@ -162,11 +160,11 @@ Cell[BoxData[{
    RowBox[{"(*", 
     RowBox[{
     "Simplify", " ", "the", " ", "equation", " ", "by", " ", "shifting"}], 
-    "*)"}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    "*)"}], ";"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{
    "Define", " ", "parameters", " ", "for", " ", "the", " ", "root", " ", 
-    "solutions"}], "*)"}]}], "\[IndentingNewLine]", 
+    "solutions"}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"S", "=", 
    RowBox[{"Sqrt", "[", 
@@ -188,7 +186,7 @@ Cell[BoxData[{
       RowBox[{
        RowBox[{"Conjugate", "[", "Cx", "]"}], 
        RowBox[{"Conjugate", "[", "Xr", "]"}], " ", "Xl"}]}], ")"}]}]}], 
-  ";"}], "\[IndentingNewLine]", 
+  ";"}], "\n", 
  RowBox[{
   RowBox[{"rho", "=", 
    RowBox[{
@@ -204,11 +202,9 @@ Cell[BoxData[{
       RowBox[{"3", " ", 
        RowBox[{"Sqrt", "[", "3", "]"}], " ", 
        RowBox[{"R", "/", 
-        RowBox[{"S", "^", "3"}]}]}], "]"}]}]}], ";"}], "\[IndentingNewLine]", 
-  "\[IndentingNewLine]", 
+        RowBox[{"S", "^", "3"}]}]}], "]"}]}]}], ";"}], "\n", "\n", 
   RowBox[{"(*", 
-   RowBox[{"\"\<Guess\>\"", " ", "the", " ", "roots"}], 
-   "*)"}]}], "\[IndentingNewLine]", 
+   RowBox[{"\"\<Guess\>\"", " ", "the", " ", "roots"}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{"yRoots", "=", 
@@ -222,12 +218,11 @@ Cell[BoxData[{
            RowBox[{"(", 
             RowBox[{"k", "-", "1"}], ")"}], "/", "3"}]}]}], "]"}]}], ",", 
       RowBox[{"{", 
-       RowBox[{"k", ",", "1", ",", "3"}], "}"}]}], "]"}]}], ";"}], "\n", 
-  "\[IndentingNewLine]", 
+       RowBox[{"k", ",", "1", ",", "3"}], "}"}]}], "]"}]}], ";"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{
    "Verify", " ", "the", " ", "roots", " ", "against", " ", "the", " ", 
-    "polynomial"}], "*)"}]}], "\[IndentingNewLine]", 
+    "polynomial"}], "*)"}]}], "\n", 
  RowBox[{"Table", "[", 
   RowBox[{
    RowBox[{"Simplify", "[", 
@@ -257,19 +252,12 @@ Cell[BoxData[{
    3.965356567781755*^9}, 3.9852331800285482`*^9, {3.9852332332305317`*^9, 
    3.98523336584604*^9}, {3.985233824248341*^9, 
    3.9852338516164207`*^9}},ExpressionUUID->"04642f6f-a6cf-4d54-94ba-\
-f9b0ee164fd7"],
-
-Cell[BoxData[
- RowBox[{"{", 
-  RowBox[{"True", ",", "True", ",", "True"}], "}"}]], "Output",
- CellChangeTimes->{3.965100514125699*^9, 3.9852331897286386`*^9},
- CellLabel->"Out[10]=",ExpressionUUID->"a9242b91-8da2-4eb7-973c-4e5e2f53f2cb"]
-}, Open  ]]
+f9b0ee164fd7"]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
-Cell["Four detectors (2+2 partition)", "Section",
+Cell["Four detectors (2+2 partition, Eq. (45))", "Section",
  GeneratedCell->False,
  CellAutoOverwrite->False,
  CellChangeTimes->{
@@ -284,42 +272,31 @@ Cell["Four detectors (2+2 partition)", "Section",
    3.9852338853199463`*^9}},ExpressionUUID->"b46024b3-6a92-45a2-ad87-\
 0099c9403523"],
 
-Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{"(*", 
    RowBox[{"Define", " ", "the", " ", "general", " ", 
-    FormBox[
-     TemplateBox[<|"boxes" -> FormBox[
-         SubscriptBox[
-          OverscriptBox["\[Rho]", "~"], "1"], TraditionalForm], 
-       "errors" -> {}, "input" -> "\\tilde\\rho_1", "state" -> "Boxes"|>,
-      "TeXAssistantTemplate"],
-     TraditionalForm], " ", "block"}], "*)"}], "\[IndentingNewLine]", 
+    RowBox[{"\[Rho]", "~", "_"}], "1", " ", "block"}], "*)"}], "\n", 
   RowBox[{
    RowBox[{
     RowBox[{"M4", "=", 
-     RowBox[{"{", "\[IndentingNewLine]", 
+     RowBox[{"{", "\n", "\t", 
       RowBox[{
        RowBox[{"{", 
         RowBox[{"P", ",", "Cb", ",", 
          RowBox[{"Conjugate", "[", "X42", "]"}], ",", 
-         RowBox[{"Conjugate", "[", "X41", "]"}]}], "}"}], ",", 
-       "\[IndentingNewLine]", 
+         RowBox[{"Conjugate", "[", "X41", "]"}]}], "}"}], ",", "\n", "\t", 
        RowBox[{"{", 
         RowBox[{
          RowBox[{"Conjugate", "[", "Cb", "]"}], ",", "P", ",", 
          RowBox[{"Conjugate", "[", "X32", "]"}], ",", 
-         RowBox[{"Conjugate", "[", "X31", "]"}]}], "}"}], ",", 
-       "\[IndentingNewLine]", 
+         RowBox[{"Conjugate", "[", "X31", "]"}]}], "}"}], ",", "\n", "\t", 
        RowBox[{"{", 
-        RowBox[{"X42", ",", "X32", ",", "P", ",", "Ca"}], "}"}], ",", 
-       "\[IndentingNewLine]", 
+        RowBox[{"X42", ",", "X32", ",", "P", ",", "Ca"}], "}"}], ",", "\n", 
+       "\t", 
        RowBox[{"{", 
-        RowBox[{"X41", ",", "X31", ",", "Ca", ",", "P"}], "}"}]}], 
-      "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", 
-   "\[IndentingNewLine]", 
+        RowBox[{"X41", ",", "X31", ",", "Ca", ",", "P"}], "}"}]}], "\n", 
+      "}"}]}], ";"}], "\n", "\n", 
    RowBox[{"(*", 
     RowBox[{
      RowBox[{
@@ -327,7 +304,7 @@ Cell[BoxData[
       "equation"}], ",", " ", 
      RowBox[{
      "and", " ", "notice", " ", "that", " ", "it", " ", "is", " ", 
-      "cumbersome"}]}], "*)"}], "\[IndentingNewLine]", 
+      "cumbersome"}]}], "*)"}], "\n", 
    RowBox[{
     RowBox[{"characteristicEquation4", "=", 
      RowBox[{
@@ -335,7 +312,7 @@ Cell[BoxData[
        RowBox[{"M4", "-", 
         RowBox[{"\[Alpha]", " ", 
          RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], "]"}], "==", "0"}]}], 
-    ";"}], "\[IndentingNewLine]", 
+    ";"}], "\n", 
    RowBox[{"depressedQuartic", "=", 
     RowBox[{
      RowBox[{
@@ -357,92 +334,9 @@ Cell[BoxData[
    3.985233462493884*^9}},ExpressionUUID->"87bdd753-7170-49da-b080-\
 885de2627fc6"],
 
-Cell[BoxData[
- RowBox[{
-  RowBox[{
-   RowBox[{
-    RowBox[{"-", 
-     SuperscriptBox["Ca", "2"]}], " ", 
-    SuperscriptBox["y", "2"]}], "+", 
-   SuperscriptBox["y", "4"], "+", 
-   RowBox[{
-    SuperscriptBox["Ca", "2"], " ", 
-    SuperscriptBox[
-     RowBox[{"Abs", "[", "Cb", "]"}], "2"]}], "-", 
-   RowBox[{
-    SuperscriptBox["y", "2"], " ", 
-    SuperscriptBox[
-     RowBox[{"Abs", "[", "Cb", "]"}], "2"]}], "-", 
-   RowBox[{
-    SuperscriptBox["y", "2"], " ", 
-    SuperscriptBox[
-     RowBox[{"Abs", "[", "X31", "]"}], "2"]}], "-", 
-   RowBox[{
-    SuperscriptBox["y", "2"], " ", 
-    SuperscriptBox[
-     RowBox[{"Abs", "[", "X32", "]"}], "2"]}], "-", 
-   RowBox[{
-    SuperscriptBox["y", "2"], " ", 
-    SuperscriptBox[
-     RowBox[{"Abs", "[", "X41", "]"}], "2"]}], "+", 
-   RowBox[{
-    SuperscriptBox[
-     RowBox[{"Abs", "[", "X32", "]"}], "2"], " ", 
-    SuperscriptBox[
-     RowBox[{"Abs", "[", "X41", "]"}], "2"]}], "-", 
-   RowBox[{
-    SuperscriptBox["y", "2"], " ", 
-    SuperscriptBox[
-     RowBox[{"Abs", "[", "X42", "]"}], "2"]}], "+", 
-   RowBox[{
-    SuperscriptBox[
-     RowBox[{"Abs", "[", "X31", "]"}], "2"], " ", 
-    SuperscriptBox[
-     RowBox[{"Abs", "[", "X42", "]"}], "2"]}], "-", 
-   RowBox[{"Ca", " ", "Cb", " ", "X42", " ", 
-    RowBox[{"Conjugate", "[", "X31", "]"}]}], "-", 
-   RowBox[{"Ca", " ", "X32", " ", "y", " ", 
-    RowBox[{"Conjugate", "[", "X31", "]"}]}], "-", 
-   RowBox[{"Cb", " ", "X41", " ", "y", " ", 
-    RowBox[{"Conjugate", "[", "X31", "]"}]}], "-", 
-   RowBox[{"Ca", " ", "Cb", " ", "X41", " ", 
-    RowBox[{"Conjugate", "[", "X32", "]"}]}], "-", 
-   RowBox[{"Ca", " ", "X31", " ", "y", " ", 
-    RowBox[{"Conjugate", "[", "X32", "]"}]}], "-", 
-   RowBox[{"Cb", " ", "X42", " ", "y", " ", 
-    RowBox[{"Conjugate", "[", "X32", "]"}]}], "-", 
-   RowBox[{"Ca", " ", "X42", " ", "y", " ", 
-    RowBox[{"Conjugate", "[", "X41", "]"}]}], "-", 
-   RowBox[{"Ca", " ", "X32", " ", 
-    RowBox[{"Conjugate", "[", "Cb", "]"}], " ", 
-    RowBox[{"Conjugate", "[", "X41", "]"}]}], "-", 
-   RowBox[{"X31", " ", "y", " ", 
-    RowBox[{"Conjugate", "[", "Cb", "]"}], " ", 
-    RowBox[{"Conjugate", "[", "X41", "]"}]}], "-", 
-   RowBox[{"X31", " ", "X42", " ", 
-    RowBox[{"Conjugate", "[", "X32", "]"}], " ", 
-    RowBox[{"Conjugate", "[", "X41", "]"}]}], "-", 
-   RowBox[{"Ca", " ", "X41", " ", "y", " ", 
-    RowBox[{"Conjugate", "[", "X42", "]"}]}], "-", 
-   RowBox[{"Ca", " ", "X31", " ", 
-    RowBox[{"Conjugate", "[", "Cb", "]"}], " ", 
-    RowBox[{"Conjugate", "[", "X42", "]"}]}], "-", 
-   RowBox[{"X32", " ", "y", " ", 
-    RowBox[{"Conjugate", "[", "Cb", "]"}], " ", 
-    RowBox[{"Conjugate", "[", "X42", "]"}]}], "-", 
-   RowBox[{"X32", " ", "X41", " ", 
-    RowBox[{"Conjugate", "[", "X31", "]"}], " ", 
-    RowBox[{"Conjugate", "[", "X42", "]"}]}]}], "\[Equal]", "0"}]], "Output",
- CellChangeTimes->{
-  3.9652866914556437`*^9, 3.965356643191538*^9, {3.965357409482793*^9, 
-   3.9653574556895027`*^9}, 3.965357547677718*^9, 3.985233381690682*^9, 
-   3.985233451715022*^9},
- CellLabel->"Out[18]=",ExpressionUUID->"df91f237-ece4-4103-91ac-2d73b96db363"]
-}, Open  ]],
-
 Cell[CellGroupData[{
 
-Cell["AABB configuration", "Subsection",
+Cell["AABB configuration (Eq. (46))", "Subsection",
  CellChangeTimes->{{3.965286725313397*^9, 
   3.965286731124604*^9}},ExpressionUUID->"59531b94-06ba-4421-99f5-\
 f6d07704b8ce"],
@@ -453,70 +347,58 @@ Cell[BoxData[{
    RowBox[{"ClearAll", "[", 
     RowBox[{
     "M4aabbC", ",", "M4aabb", ",", "characteristicPolynomial4aabb", ",", 
-     "depressedQuartic4aabb", ",", "rootsAABB"}], "]"}], ";"}], 
-  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     "depressedQuartic4aabb", ",", "rootsAABB"}], "]"}], ";"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{
     RowBox[{"Define", " ", "real"}], "-", 
     RowBox[{"valued", " ", "and", " ", "complex"}], "-", 
     RowBox[{"valued", " ", 
-     FormBox[
-      TemplateBox[<|"boxes" -> FormBox[
-          SubscriptBox[
-           OverscriptBox["\[Rho]", "~"], "1"], TraditionalForm], 
-        "errors" -> {}, "input" -> "\\tilde\\rho_1", "state" -> "Boxes"|>,
-       "TeXAssistantTemplate"],
-      TraditionalForm], " ", "blocks"}]}], "*)"}]}], "\[IndentingNewLine]", 
+     RowBox[{"\[Rho]", "~", "_"}], "1", " ", "blocks"}]}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"M4aabb", "=", 
-   RowBox[{"{", "\[IndentingNewLine]", 
+   RowBox[{"{", "\n", "\t", 
     RowBox[{
      RowBox[{"{", 
-      RowBox[{"P", ",", "Cx", ",", "X2", ",", "X3"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"P", ",", "Cx", ",", "X2", ",", "X3"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"Cx", ",", "P", ",", "X1", ",", "X2"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"Cx", ",", "P", ",", "X1", ",", "X2"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"X2", ",", "X1", ",", "P", ",", "Cx"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"X2", ",", "X1", ",", "P", ",", "Cx"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"X3", ",", "X2", ",", "Cx", ",", "P"}], "}"}]}], 
-    "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", 
+      RowBox[{"X3", ",", "X2", ",", "Cx", ",", "P"}], "}"}]}], "\n", "}"}]}], 
+  ";"}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{"M4aabbC", "=", 
-    RowBox[{"{", "\[IndentingNewLine]", 
+    RowBox[{"{", "\n", "\t", 
      RowBox[{
       RowBox[{"{", 
        RowBox[{"P", ",", "Cx", ",", 
         RowBox[{"Conjugate", "[", "X2", "]"}], ",", 
-        RowBox[{"Conjugate", "[", "X3", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "X3", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
        RowBox[{
         RowBox[{"Conjugate", "[", "Cx", "]"}], ",", "P", ",", 
         RowBox[{"Conjugate", "[", "X1", "]"}], ",", 
-        RowBox[{"Conjugate", "[", "X2", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "X2", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
        RowBox[{"X2", ",", "X1", ",", "P", ",", 
-        RowBox[{"Conjugate", "[", "Cx", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "Cx", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
-       RowBox[{"X3", ",", "X2", ",", "Cx", ",", "P"}], "}"}]}], 
-     "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", 
-  "\[IndentingNewLine]", 
+       RowBox[{"X3", ",", "X2", ",", "Cx", ",", "P"}], "}"}]}], "\n", "}"}]}],
+    ";"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{"Solve", " ", "the", " ", "characteristic", " ", "equation"}], 
-   "*)"}]}], "\[IndentingNewLine]", 
+   "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"characteristicPolynomial4aabb", "=", 
    RowBox[{"Det", "[", 
     RowBox[{"M4aabb", "-", 
      RowBox[{"\[Alpha]", " ", 
-      RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], "]"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+      RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], "]"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"depressedQuartic4aabb", "=", 
    RowBox[{
@@ -531,22 +413,21 @@ Cell[BoxData[{
         RowBox[{"Conjugate", "[", "z_", "]"}]}], ":>", 
        RowBox[{
         RowBox[{"Abs", "[", "z", "]"}], "^", "2"}]}], "}"}], "]"}]}]}], 
-  ";"}], "\[IndentingNewLine]", 
+  ";"}], "\n", 
  RowBox[{
   RowBox[{"Solve", "[", 
    RowBox[{
-    RowBox[{"depressedQuartic4aabb", "==", "0"}], ",", "y"}], "]"}], 
-  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    RowBox[{"depressedQuartic4aabb", "==", "0"}], ",", "y"}], "]"}], "\n", 
+  "\n", 
   RowBox[{"(*", 
    RowBox[{
     RowBox[{
     "Verify", " ", "the", " ", "roots", " ", "against", " ", "the", " ", 
      "polynomial", " ", "with", " ", "REAL"}], "-", 
-    RowBox[{"valued", " ", "components"}]}], 
-   "*)"}]}], "\[IndentingNewLine]", 
+    RowBox[{"valued", " ", "components"}]}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"rootsAABB", "=", 
-   RowBox[{"{", "\[IndentingNewLine]", 
+   RowBox[{"{", "\n", "\t", 
     RowBox[{
      RowBox[{
       RowBox[{
@@ -563,7 +444,7 @@ Cell[BoxData[{
          RowBox[{
           RowBox[{"Abs", "[", 
            RowBox[{"X1", "-", "X3"}], "]"}], "^", "2"}]}], "]"}], "/", 
-       "2"}]}], ",", "\[IndentingNewLine]", 
+       "2"}]}], ",", "\n", "\t", 
      RowBox[{
       RowBox[{
        RowBox[{"-", 
@@ -579,7 +460,7 @@ Cell[BoxData[{
          RowBox[{
           RowBox[{"Abs", "[", 
            RowBox[{"X1", "-", "X3"}], "]"}], "^", "2"}]}], "]"}], "/", 
-       "2"}]}], ",", "\[IndentingNewLine]", 
+       "2"}]}], ",", "\n", "\t", 
      RowBox[{
       RowBox[{
        RowBox[{"(", 
@@ -594,7 +475,7 @@ Cell[BoxData[{
          RowBox[{
           RowBox[{"Abs", "[", 
            RowBox[{"X1", "-", "X3"}], "]"}], "^", "2"}]}], "]"}], "/", 
-       "2"}]}], ",", "\[IndentingNewLine]", 
+       "2"}]}], ",", "\n", "\t", 
      RowBox[{
       RowBox[{
        RowBox[{"(", 
@@ -609,8 +490,7 @@ Cell[BoxData[{
          RowBox[{
           RowBox[{"Abs", "[", 
            RowBox[{"X1", "-", "X3"}], "]"}], "^", "2"}]}], "]"}], "/", 
-       "2"}]}]}], "\[IndentingNewLine]", "}"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+       "2"}]}]}], "\n", "}"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"Table", "[", 
    RowBox[{
@@ -655,7 +535,7 @@ Cell[BoxData[{
 
 Cell[CellGroupData[{
 
-Cell["ABBA configuration", "Subsection",
+Cell["ABBA configuration (Eq. (47))", "Subsection",
  CellChangeTimes->{
   3.965294667328443*^9, 3.965354444318078*^9, {3.9653567084164658`*^9, 
    3.965356718341125*^9}},ExpressionUUID->"6b5de65f-f89e-4fe6-9a78-\
@@ -667,92 +547,78 @@ Cell[BoxData[{
    RowBox[{"ClearAll", "[", 
     RowBox[{
     "M4abbaC", ",", "M4abba", ",", "characteristicPolynomial4abba", ",", 
-     "depressedQuartic4abba", ",", "rootsABBA"}], "]"}], ";"}], 
-  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     "depressedQuartic4abba", ",", "rootsABBA"}], "]"}], ";"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{
     RowBox[{"Define", " ", "real"}], "-", 
     RowBox[{"valued", " ", "and", " ", "complex"}], "-", 
     RowBox[{"valued", " ", 
-     FormBox[
-      TemplateBox[<|"boxes" -> FormBox[
-          SubscriptBox[
-           OverscriptBox["\[Rho]", "~"], "1"], TraditionalForm], 
-        "errors" -> {}, "input" -> "\\tilde\\rho_1", "state" -> "Boxes"|>,
-       "TeXAssistantTemplate"],
-      TraditionalForm], " ", "blocks"}]}], "*)"}]}], "\[IndentingNewLine]", 
+     RowBox[{"\[Rho]", "~", "_"}], "1", " ", "blocks"}]}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"M4abba", "=", 
-   RowBox[{"{", "\[IndentingNewLine]", 
+   RowBox[{"{", "\n", "\t", 
     RowBox[{
      RowBox[{"{", 
-      RowBox[{"P", ",", "C1", ",", "X2", ",", "X1"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"P", ",", "C1", ",", "X2", ",", "X1"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"C1", ",", "P", ",", "X1", ",", "X2"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"C1", ",", "P", ",", "X1", ",", "X2"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"X2", ",", "X1", ",", "P", ",", "C2"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"X2", ",", "X1", ",", "P", ",", "C2"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"X1", ",", "X2", ",", "C2", ",", "P"}], "}"}]}], 
-    "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", 
+      RowBox[{"X1", ",", "X2", ",", "C2", ",", "P"}], "}"}]}], "\n", "}"}]}], 
+  ";"}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{"M4abbaC", "=", 
-    RowBox[{"{", "\[IndentingNewLine]", 
+    RowBox[{"{", "\n", "\t", 
      RowBox[{
       RowBox[{"{", 
        RowBox[{"P", ",", "C1", ",", 
         RowBox[{"Conjugate", "[", "X2", "]"}], ",", 
-        RowBox[{"Conjugate", "[", "X1", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "X1", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
        RowBox[{
         RowBox[{"Conjugate", "[", "C1", "]"}], ",", "P", ",", 
         RowBox[{"Conjugate", "[", "X1", "]"}], ",", 
-        RowBox[{"Conjugate", "[", "X2", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "X2", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
        RowBox[{"X2", ",", "X1", ",", "P", ",", 
-        RowBox[{"Conjugate", "[", "C2", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "C2", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
-       RowBox[{"X1", ",", "X2", ",", "C2", ",", "P"}], "}"}]}], 
-     "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", 
-  "\[IndentingNewLine]", 
+       RowBox[{"X1", ",", "X2", ",", "C2", ",", "P"}], "}"}]}], "\n", "}"}]}],
+    ";"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{"Solve", " ", "the", " ", "characteristic", " ", "equation"}], 
-   "*)"}]}], "\[IndentingNewLine]", 
+   "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"characteristicPolynomial4abba", "=", 
    RowBox[{"Det", "[", 
     RowBox[{"M4abba", "-", 
      RowBox[{"\[Alpha]", " ", 
-      RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], "]"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+      RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], "]"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"depressedQuartic4abba", "=", 
    RowBox[{
     RowBox[{"characteristicPolynomial4abba", "/.", " ", 
      RowBox[{"\[Alpha]", "->", 
-      RowBox[{"y", "+", "P"}]}]}], "//", "Expand"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+      RowBox[{"y", "+", "P"}]}]}], "//", "Expand"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"Solve", "[", 
    RowBox[{
-    RowBox[{"depressedQuartic4abba", "==", "0"}], ",", "y"}], "]"}], 
-  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    RowBox[{"depressedQuartic4abba", "==", "0"}], ",", "y"}], "]"}], "\n", 
+  "\n", 
   RowBox[{"(*", 
    RowBox[{
     RowBox[{
     "Verify", " ", "the", " ", "roots", " ", "against", " ", "the", " ", 
      "polynomial", " ", "with", " ", "real"}], "-", 
-    RowBox[{"valued", " ", "components"}]}], 
-   "*)"}]}], "\[IndentingNewLine]", 
+    RowBox[{"valued", " ", "components"}]}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"rootsABBA", "=", 
-   RowBox[{"{", "\[IndentingNewLine]", 
+   RowBox[{"{", "\n", "\t", 
     RowBox[{
      RowBox[{
       RowBox[{
@@ -769,7 +635,7 @@ Cell[BoxData[{
          RowBox[{
           RowBox[{"Abs", "[", 
            RowBox[{"C1", "-", "C2"}], "]"}], "^", "2"}]}], "]"}], "/", 
-       "2"}]}], ",", "\[IndentingNewLine]", 
+       "2"}]}], ",", "\n", "\t", 
      RowBox[{
       RowBox[{
        RowBox[{"-", 
@@ -785,7 +651,7 @@ Cell[BoxData[{
          RowBox[{
           RowBox[{"Abs", "[", 
            RowBox[{"C1", "-", "C2"}], "]"}], "^", "2"}]}], "]"}], "/", 
-       "2"}]}], ",", "\[IndentingNewLine]", 
+       "2"}]}], ",", "\n", "\t", 
      RowBox[{
       RowBox[{
        RowBox[{"(", 
@@ -800,7 +666,7 @@ Cell[BoxData[{
          RowBox[{
           RowBox[{"Abs", "[", 
            RowBox[{"C1", "-", "C2"}], "]"}], "^", "2"}]}], "]"}], "/", 
-       "2"}]}], ",", "\[IndentingNewLine]", 
+       "2"}]}], ",", "\n", "\t", 
      RowBox[{
       RowBox[{
        RowBox[{"(", 
@@ -815,8 +681,7 @@ Cell[BoxData[{
          RowBox[{
           RowBox[{"Abs", "[", 
            RowBox[{"C1", "-", "C2"}], "]"}], "^", "2"}]}], "]"}], "/", 
-       "2"}]}]}], "\[IndentingNewLine]", "}"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+       "2"}]}]}], "\n", "}"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"Table", "[", 
    RowBox[{
@@ -849,7 +714,7 @@ Cell[BoxData[{
 
 Cell[CellGroupData[{
 
-Cell["ABAB configuration", "Subsection",
+Cell["ABAB configuration (Eq. (48))", "Subsection",
  GeneratedCell->False,
  CellAutoOverwrite->False,
  CellChangeTimes->{
@@ -860,100 +725,84 @@ Cell["ABAB configuration", "Subsection",
    3.965361707479722*^9}},ExpressionUUID->"eb3f7f92-5237-4f12-9660-\
 db82e7db4121"],
 
-Cell[CellGroupData[{
-
 Cell[BoxData[{
  RowBox[{
   RowBox[{
    RowBox[{"ClearAll", "[", 
     RowBox[{
     "M4ababC", ",", "M4abab", ",", "characteristicPolynomial4abab", ",", 
-     "depressedQuartic4abab", ",", "rootsABAB"}], "]"}], ";"}], 
-  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     "depressedQuartic4abab", ",", "rootsABAB"}], "]"}], ";"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{
     RowBox[{"Define", " ", "real"}], "-", 
     RowBox[{"valued", " ", "and", " ", "complex"}], "-", 
     RowBox[{"valued", " ", 
-     FormBox[
-      TemplateBox[<|"boxes" -> FormBox[
-          SubscriptBox[
-           OverscriptBox["\[Rho]", "~"], "1"], TraditionalForm], 
-        "errors" -> {}, "input" -> "\\tilde\\rho_1", "state" -> "Boxes"|>,
-       "TeXAssistantTemplate"],
-      TraditionalForm], " ", "blocks"}]}], "*)"}]}], "\[IndentingNewLine]", 
+     RowBox[{"\[Rho]", "~", "_"}], "1", " ", "blocks"}]}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"M4abab", "=", 
-   RowBox[{"{", "\[IndentingNewLine]", 
+   RowBox[{"{", "\n", "\t", 
     RowBox[{
      RowBox[{"{", 
-      RowBox[{"P", ",", "C2", ",", "X1", ",", "X3"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"P", ",", "C2", ",", "X1", ",", "X3"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"C2", ",", "P", ",", "X1", ",", "X1"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"C2", ",", "P", ",", "X1", ",", "X1"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"X1", ",", "X1", ",", "P", ",", "C2"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"X1", ",", "X1", ",", "P", ",", "C2"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"X3", ",", "X1", ",", "C2", ",", "P"}], "}"}]}], 
-    "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", 
+      RowBox[{"X3", ",", "X1", ",", "C2", ",", "P"}], "}"}]}], "\n", "}"}]}], 
+  ";"}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{"M4ababC", "=", 
-    RowBox[{"{", "\[IndentingNewLine]", 
+    RowBox[{"{", "\n", "\t", 
      RowBox[{
       RowBox[{"{", 
        RowBox[{"P", ",", "C2", ",", 
         RowBox[{"Conjugate", "[", "X1", "]"}], ",", 
-        RowBox[{"Conjugate", "[", "X3", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "X3", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
        RowBox[{
         RowBox[{"Conjugate", "[", "C2", "]"}], ",", "P", ",", 
         RowBox[{"Conjugate", "[", "X1", "]"}], ",", 
-        RowBox[{"Conjugate", "[", "X1", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "X1", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
        RowBox[{"X1", ",", "X1", ",", "P", ",", 
-        RowBox[{"Conjugate", "[", "C2", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "C2", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
-       RowBox[{"X3", ",", "X1", ",", "C2", ",", "P"}], "}"}]}], 
-     "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", 
-  "\[IndentingNewLine]", 
+       RowBox[{"X3", ",", "X1", ",", "C2", ",", "P"}], "}"}]}], "\n", "}"}]}],
+    ";"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{"Solve", " ", "the", " ", "characteristic", " ", "equation"}], 
-   "*)"}]}], "\[IndentingNewLine]", 
+   "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"characteristicPolynomial4abab", "=", 
    RowBox[{"Det", "[", 
     RowBox[{"M4abab", "-", 
      RowBox[{"\[Alpha]", " ", 
-      RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], "]"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+      RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], "]"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"depressedQuartic4abab", "=", 
    RowBox[{
     RowBox[{"characteristicPolynomial4abab", "/.", " ", 
      RowBox[{"\[Alpha]", "->", 
-      RowBox[{"y", "+", "P"}]}]}], "//", "Expand"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+      RowBox[{"y", "+", "P"}]}]}], "//", "Expand"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"Solve", "[", 
    RowBox[{
-    RowBox[{"depressedQuartic4abab", "==", "0"}], ",", "y"}], "]"}], 
-  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    RowBox[{"depressedQuartic4abab", "==", "0"}], ",", "y"}], "]"}], "\n", 
+  "\n", 
   RowBox[{"(*", 
    RowBox[{
     RowBox[{
     "Verify", " ", "the", " ", "roots", " ", "against", " ", "the", " ", 
      "polynomial", " ", "with", " ", "real"}], "-", 
-    RowBox[{"valued", " ", "components"}]}], 
-   "*)"}]}], "\[IndentingNewLine]", 
+    RowBox[{"valued", " ", "components"}]}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"rootsABAB", "=", 
-   RowBox[{"{", "\[IndentingNewLine]", 
+   RowBox[{"{", "\n", "\t", 
     RowBox[{
      RowBox[{
       RowBox[{
@@ -970,7 +819,7 @@ Cell[BoxData[{
          RowBox[{
           RowBox[{"Abs", "[", 
            RowBox[{"X1", "-", "X3"}], "]"}], "^", "2"}]}], "]"}], "/", 
-       "2"}]}], ",", "\[IndentingNewLine]", 
+       "2"}]}], ",", "\n", "\t", 
      RowBox[{
       RowBox[{
        RowBox[{"-", 
@@ -986,7 +835,7 @@ Cell[BoxData[{
          RowBox[{
           RowBox[{"Abs", "[", 
            RowBox[{"X1", "-", "X3"}], "]"}], "^", "2"}]}], "]"}], "/", 
-       "2"}]}], ",", "\[IndentingNewLine]", 
+       "2"}]}], ",", "\n", "\t", 
      RowBox[{
       RowBox[{
        RowBox[{"(", 
@@ -1001,7 +850,7 @@ Cell[BoxData[{
          RowBox[{
           RowBox[{"Abs", "[", 
            RowBox[{"X1", "-", "X3"}], "]"}], "^", "2"}]}], "]"}], "/", 
-       "2"}]}], ",", "\[IndentingNewLine]", 
+       "2"}]}], ",", "\n", "\t", 
      RowBox[{
       RowBox[{
        RowBox[{"(", 
@@ -1016,8 +865,7 @@ Cell[BoxData[{
          RowBox[{
           RowBox[{"Abs", "[", 
            RowBox[{"X1", "-", "X3"}], "]"}], "^", "2"}]}], "]"}], "/", 
-       "2"}]}]}], "\[IndentingNewLine]", "}"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+       "2"}]}]}], "\n", "}"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"Table", "[", 
    RowBox[{
@@ -1034,24 +882,12 @@ Cell[BoxData[{
    3.985233605568027*^9}, {3.985233764008931*^9, 3.985233764197101*^9}, 
    3.98523992131984*^9, 3.985239951647004*^9, {3.9852401717436953`*^9, 
    3.98524022183883*^9}},ExpressionUUID->"4f6366d3-f005-48f0-8f61-\
-633b7b5bc7cc"],
-
-Cell[BoxData[
- RowBox[{"{", 
-  RowBox[{"0", ",", "0", ",", "0", ",", "0"}], "}"}]], "Output",
- GeneratedCell->False,
- CellAutoOverwrite->False,
- CellChangeTimes->{
-  3.96536905055357*^9, {3.9653702013265123`*^9, 3.9653702050788727`*^9}, {
-   3.965370319977097*^9, 3.965370396610632*^9}, 3.985239902222755*^9},
- CellLabel->
-  "Out[179]=",ExpressionUUID->"545d0d10-2962-4bc4-a123-a046f9bf5eae"]
-}, Open  ]]
+633b7b5bc7cc"]
 }, Closed]],
 
 Cell[CellGroupData[{
 
-Cell["Skewed square configuration", "Subsection",
+Cell["Skewed square configuration (Eq. (50))", "Subsection",
  CellChangeTimes->{{3.965370400184669*^9, 
   3.9653704175812387`*^9}},ExpressionUUID->"e429c160-f220-4553-bd61-\
 74ba243e04f4"],
@@ -1062,95 +898,80 @@ Cell[BoxData[{
    RowBox[{"ClearAll", "[", 
     RowBox[{
     "M4ssC", ",", "M4ss", ",", "characteristicPolynomial4ss", ",", 
-     "depressedQuartic4ss", ",", "rootsSS"}], "]"}], ";"}], 
-  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     "depressedQuartic4ss", ",", "rootsSS"}], "]"}], ";"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{
     RowBox[{"Define", " ", "real"}], "-", 
     RowBox[{"valued", " ", "and", " ", "complex"}], "-", 
     RowBox[{"valued", " ", 
-     FormBox[
-      TemplateBox[<|"boxes" -> FormBox[
-          SubscriptBox[
-           OverscriptBox["\[Rho]", "~"], "1"], TraditionalForm], 
-        "errors" -> {}, "input" -> "\\tilde\\rho_1", "state" -> "Boxes"|>,
-       "TeXAssistantTemplate"],
-      TraditionalForm], " ", "blocks"}]}], "*)"}]}], "\[IndentingNewLine]", 
+     RowBox[{"\[Rho]", "~", "_"}], "1", " ", "blocks"}]}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"M4ss", "=", 
-   RowBox[{"{", "\[IndentingNewLine]", 
+   RowBox[{"{", "\n", "\t", 
     RowBox[{
      RowBox[{"{", 
-      RowBox[{"P", ",", "C2", ",", "X1", ",", "X1"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"P", ",", "C2", ",", "X1", ",", "X1"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"C2", ",", "P", ",", "X1", ",", "X1"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"C2", ",", "P", ",", "X1", ",", "X1"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"X1", ",", "X1", ",", "P", ",", "C1"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"X1", ",", "X1", ",", "P", ",", "C1"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"X1", ",", "X1", ",", "C1", ",", "P"}], "}"}]}], 
-    "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", 
+      RowBox[{"X1", ",", "X1", ",", "C1", ",", "P"}], "}"}]}], "\n", "}"}]}], 
+  ";"}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{"M4ssC", "=", 
-    RowBox[{"{", "\[IndentingNewLine]", 
+    RowBox[{"{", "\n", "\t", 
      RowBox[{
       RowBox[{"{", 
        RowBox[{"P", ",", "C2", ",", 
         RowBox[{"Conjugate", "[", "X1", "]"}], ",", 
-        RowBox[{"Conjugate", "[", "X1", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "X1", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
        RowBox[{
         RowBox[{"Conjugate", "[", "C2", "]"}], ",", "P", ",", 
         RowBox[{"Conjugate", "[", "X1", "]"}], ",", 
-        RowBox[{"Conjugate", "[", "X1", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "X1", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
        RowBox[{"X1", ",", "X1", ",", "P", ",", 
-        RowBox[{"Conjugate", "[", "C1", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "C1", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
-       RowBox[{"X1", ",", "X1", ",", "C1", ",", "P"}], "}"}]}], 
-     "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", 
-  "\[IndentingNewLine]", 
+       RowBox[{"X1", ",", "X1", ",", "C1", ",", "P"}], "}"}]}], "\n", "}"}]}],
+    ";"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{"Solve", " ", "the", " ", "characteristic", " ", "equation"}], 
-   "*)"}]}], "\[IndentingNewLine]", 
+   "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"characteristicPolynomial4ss", "=", 
    RowBox[{"Det", "[", 
     RowBox[{"M4ss", "-", 
      RowBox[{"\[Alpha]", " ", 
-      RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], "]"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+      RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], "]"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"depressedQuartic4ss", "=", 
    RowBox[{
     RowBox[{"characteristicPolynomial4ss", "/.", " ", 
      RowBox[{"\[Alpha]", "->", 
-      RowBox[{"y", "+", "P"}]}]}], "//", "Expand"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+      RowBox[{"y", "+", "P"}]}]}], "//", "Expand"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"Solve", "[", 
    RowBox[{
-    RowBox[{"depressedQuartic4ss", "==", "0"}], ",", "y"}], "]"}], 
-  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    RowBox[{"depressedQuartic4ss", "==", "0"}], ",", "y"}], "]"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{
     RowBox[{
     "Verify", " ", "the", " ", "roots", " ", "against", " ", "the", " ", 
      "polynomial", " ", "with", " ", "real"}], "-", 
-    RowBox[{"valued", " ", "components"}]}], 
-   "*)"}]}], "\[IndentingNewLine]", 
+    RowBox[{"valued", " ", "components"}]}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"rootsSS", "=", 
-   RowBox[{"{", "\[IndentingNewLine]", 
+   RowBox[{"{", "\n", "\t", 
     RowBox[{
-     RowBox[{"-", "C1"}], ",", "\[IndentingNewLine]", 
-     RowBox[{"-", "C2"}], ",", "\[IndentingNewLine]", 
+     RowBox[{"-", "C1"}], ",", "\n", "\t", 
+     RowBox[{"-", "C2"}], ",", "\n", "\t", 
      RowBox[{
       RowBox[{
        RowBox[{"(", 
@@ -1164,7 +985,7 @@ Cell[BoxData[{
          RowBox[{
           RowBox[{"Abs", "[", 
            RowBox[{"C1", "-", "C2"}], "]"}], "^", "2"}]}], "]"}], "/", 
-       "2"}]}], ",", "\[IndentingNewLine]", 
+       "2"}]}], ",", "\n", "\t", 
      RowBox[{
       RowBox[{
        RowBox[{"(", 
@@ -1178,8 +999,7 @@ Cell[BoxData[{
          RowBox[{
           RowBox[{"Abs", "[", 
            RowBox[{"C1", "-", "C2"}], "]"}], "^", "2"}]}], "]"}], "/", 
-       "2"}]}]}], "\[IndentingNewLine]", "}"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+       "2"}]}]}], "\n", "}"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"Table", "[", 
    RowBox[{
@@ -1205,7 +1025,7 @@ Cell[BoxData[{
 
 Cell[CellGroupData[{
 
-Cell["Rectangle configuration", "Subsection",
+Cell["Rectangle configuration (Eq. (49))", "Subsection",
  GeneratedCell->False,
  CellAutoOverwrite->False,
  CellChangeTimes->{
@@ -1218,108 +1038,131 @@ Cell["Rectangle configuration", "Subsection",
    3.9653716906415863`*^9}},ExpressionUUID->"8bd2f2d3-8561-402e-b4f5-\
 92b36aedd583"],
 
-Cell[CellGroupData[{
-
 Cell[BoxData[{
  RowBox[{
   RowBox[{
    RowBox[{"ClearAll", "[", 
     RowBox[{
-    "M4r", ",", "M4r", ",", "characteristicPolynomial4r", ",", 
-     "depressedQuartic4r", ",", "rootsR"}], "]"}], ";"}], 
-  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    "M4rC", ",", "M4r", ",", "characteristicPolynomial4r", ",", 
+     "depressedQuartic4r", ",", "rootsR"}], "]"}], ";"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{
     RowBox[{"Define", " ", "real"}], "-", 
     RowBox[{"valued", " ", "and", " ", "complex"}], "-", 
     RowBox[{"valued", " ", 
-     FormBox[
-      TemplateBox[<|"boxes" -> FormBox[
-          SubscriptBox[
-           OverscriptBox["\[Rho]", "~"], "1"], TraditionalForm], 
-        "errors" -> {}, "input" -> "\\tilde\\rho_1", "state" -> "Boxes"|>,
-       "TeXAssistantTemplate"],
-      TraditionalForm], " ", "blocks"}]}], "*)"}]}], "\[IndentingNewLine]", 
+     RowBox[{"\[Rho]", "~", "_"}], "1", " ", "blocks"}]}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"M4r", "=", 
-   RowBox[{"{", "\[IndentingNewLine]", 
+   RowBox[{"{", "\n", "\t", 
     RowBox[{
      RowBox[{"{", 
-      RowBox[{"P", ",", "C1", ",", "X2", ",", "X1"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"P", ",", "C1", ",", "X2", ",", "X1"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"C1", ",", "P", ",", "X1", ",", "X2"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"C1", ",", "P", ",", "X1", ",", "X2"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"X2", ",", "X1", ",", "P", ",", "C1"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"X2", ",", "X1", ",", "P", ",", "C1"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"X1", ",", "X2", ",", "C1", ",", "P"}], "}"}]}], 
-    "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", 
+      RowBox[{"X1", ",", "X2", ",", "C1", ",", "P"}], "}"}]}], "\n", "}"}]}], 
+  ";"}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{"M4rC", "=", 
-    RowBox[{"{", "\[IndentingNewLine]", 
+    RowBox[{"{", "\n", "\t", 
      RowBox[{
       RowBox[{"{", 
        RowBox[{"P", ",", "C1", ",", 
         RowBox[{"Conjugate", "[", "X2", "]"}], ",", 
-        RowBox[{"Conjugate", "[", "X1", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "X1", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
        RowBox[{
         RowBox[{"Conjugate", "[", "C1", "]"}], ",", "P", ",", 
         RowBox[{"Conjugate", "[", "X1", "]"}], ",", 
-        RowBox[{"Conjugate", "[", "X2", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "X2", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
        RowBox[{"X2", ",", "X1", ",", "P", ",", 
-        RowBox[{"Conjugate", "[", "C1", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "C1", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
-       RowBox[{"X1", ",", "X2", ",", "C1", ",", "P"}], "}"}]}], 
-     "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", 
-  "\[IndentingNewLine]", 
+       RowBox[{"X1", ",", "X2", ",", "C1", ",", "P"}], "}"}]}], "\n", "}"}]}],
+    ";"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{"Solve", " ", "the", " ", "characteristic", " ", "equation"}], 
-   "*)"}]}], "\[IndentingNewLine]", 
+   "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"characteristicPolynomial4r", "=", 
    RowBox[{"Det", "[", 
     RowBox[{"M4r", "-", 
      RowBox[{"\[Alpha]", " ", 
-      RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], "]"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+      RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], "]"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"depressedQuartic4r", "=", 
    RowBox[{
     RowBox[{"characteristicPolynomial4r", "/.", " ", 
      RowBox[{"\[Alpha]", "->", 
-      RowBox[{"y", "+", "P"}]}]}], "//", "Expand"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+      RowBox[{"y", "+", "P"}]}]}], "//", "Expand"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"Solve", "[", 
    RowBox[{
-    RowBox[{"depressedQuartic4r", "==", "0"}], ",", "y"}], "]"}], 
-  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    RowBox[{"depressedQuartic4r", "==", "0"}], ",", "y"}], "]"}], "\n", "\n", 
+  
   RowBox[{"(*", 
    RowBox[{
     RowBox[{
-    "Verify", " ", "the", " ", "roots", " ", "against", " ", "the", " ", 
-     "polynomial", " ", "with", " ", "real"}], "-", 
-    RowBox[{"valued", " ", "components"}]}], 
-   "*)"}]}], "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{
+      "Verify", " ", "the", " ", "roots", " ", "against", " ", "the", " ", 
+       "polynomial", " ", "with", " ", "real"}], "-", 
+      RowBox[{"valued", " ", 
+       RowBox[{"components", ".", "\n", "With"}], " ", "X1"}]}], "=", 
+     RowBox[{
+      RowBox[{"X_L", " ", "and", " ", "X2"}], "=", 
+      RowBox[{"X_Sqrt", "[", 
+       RowBox[{
+        RowBox[{"L", "^", "2"}], "+", 
+        RowBox[{"x", "^", "2"}]}], "]"}]}]}], ",", " ", 
+    RowBox[{
+     RowBox[{"the", " ", "roots", " ", "y"}], "=", 
+     RowBox[{
+      RowBox[{"s", " ", "C1"}], "+", 
+      RowBox[{"r", " ", "X1"}], "+", 
+      RowBox[{"s", " ", "r", " ", "X2", " ", 
+       RowBox[{"(", 
+        RowBox[{"s", ",", 
+         RowBox[{"r", "=", 
+          RowBox[{"\[PlusMinus]", "1"}]}]}], ")"}], " ", "give", " ", "the", " ",
+        "eigenvalues", " ", "P"}], "+", "sC_x", "+", "rX_L", "+", 
+      RowBox[{"srX_Sqrt", "[", 
+       RowBox[{
+        RowBox[{"L", "^", "2"}], "+", 
+        RowBox[{"x", "^", "2"}]}], "]"}]}]}], ",", " ", 
+    RowBox[{
+     RowBox[{"so", " ", "the", " ", "terms", " ", "of", " ", 
+      RowBox[{"Eq", ".", " ", 
+       RowBox[{"(", "49", ")"}]}], " ", "read"}], " ", "-", "P", "+", "sC_x", 
+     "+", "rX_L", "-", 
+     RowBox[{
+      RowBox[{"srX_Sqrt", "[", 
+       RowBox[{
+        RowBox[{"L", "^", "2"}], "+", 
+        RowBox[{"x", "^", "2"}]}], "]"}], " ", 
+      RowBox[{"(", 
+       RowBox[{"the", " ", "published", " ", 
+        RowBox[{"Eq", ".", " ", 
+         RowBox[{"(", "49", ")"}]}], " ", "has", " ", "a", " ", "sign", " ", 
+        "misprint", " ", "in", " ", "its", " ", "last", " ", "term"}], 
+       ")"}]}]}]}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"rootsR", "=", 
-   RowBox[{"{", "\[IndentingNewLine]", 
+   RowBox[{"{", "\n", "\t", 
     RowBox[{
-     RowBox[{"C1", "+", "X1", "+", "X2"}], ",", "\[IndentingNewLine]", 
-     RowBox[{"C1", "-", "X1", "-", "X2"}], ",", "\[IndentingNewLine]", 
+     RowBox[{"C1", "+", "X1", "+", "X2"}], ",", "\n", "\t", 
+     RowBox[{"C1", "-", "X1", "-", "X2"}], ",", "\n", "\t", 
      RowBox[{
-      RowBox[{"-", "C1"}], "+", "X1", "-", "X2"}], ",", "\[IndentingNewLine]", 
+      RowBox[{"-", "C1"}], "+", "X1", "-", "X2"}], ",", "\n", "\t", 
      RowBox[{
-      RowBox[{"-", "C1"}], "-", "X1", "+", "X2"}]}], "\[IndentingNewLine]", 
-    "}"}]}], ";"}], "\[IndentingNewLine]", 
+      RowBox[{"-", "C1"}], "-", "X1", "+", "X2"}]}], "\n", "}"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"Table", "[", 
    RowBox[{
@@ -1338,37 +1181,12 @@ Cell[BoxData[{
    3.98523377536129*^9, 3.985233775498212*^9}, 3.9852399562779408`*^9, {
    3.985240122558731*^9, 3.985240127024042*^9}, {3.985240204670589*^9, 
    3.985240215600926*^9}},ExpressionUUID->"5e21733c-c4f5-4e2a-9e7b-\
-fd23488170bb"],
-
-Cell[BoxData[
- RowBox[{"{", 
-  RowBox[{
-   RowBox[{"{", 
-    RowBox[{"y", "\[Rule]", 
-     RowBox[{"C1", "-", "X1", "-", "X2"}]}], "}"}], ",", 
-   RowBox[{"{", 
-    RowBox[{"y", "\[Rule]", 
-     RowBox[{
-      RowBox[{"-", "C1"}], "+", "X1", "-", "X2"}]}], "}"}], ",", 
-   RowBox[{"{", 
-    RowBox[{"y", "\[Rule]", 
-     RowBox[{
-      RowBox[{"-", "C1"}], "-", "X1", "+", "X2"}]}], "}"}], ",", 
-   RowBox[{"{", 
-    RowBox[{"y", "\[Rule]", 
-     RowBox[{"C1", "+", "X1", "+", "X2"}]}], "}"}]}], "}"}]], "Output",
- CellChangeTimes->{{3.965371798206544*^9, 3.965371806551947*^9}, {
-   3.9653718536891727`*^9, 3.96537188408079*^9}, 3.965371980434299*^9, {
-   3.9653721233300343`*^9, 3.965372126953519*^9}, 3.965372717602799*^9, {
-   3.965372839742125*^9, 3.965372851408538*^9}, {3.965784782041521*^9, 
-   3.965784790497636*^9}},
- CellLabel->"Out[14]=",ExpressionUUID->"5c99bd1c-f3a8-481a-b1e5-5153292941ec"]
-}, Open  ]]
+fd23488170bb"]
 }, Closed]],
 
 Cell[CellGroupData[{
 
-Cell["Modified tetrahedron", "Subsection",
+Cell["Modified tetrahedron configuration (Eq. (51))", "Subsection",
  GeneratedCell->False,
  CellAutoOverwrite->False,
  CellChangeTimes->{{3.965371798206544*^9, 3.965371806551947*^9}, {
@@ -1378,111 +1196,93 @@ Cell["Modified tetrahedron", "Subsection",
    3.9653727832949753`*^9}},ExpressionUUID->"8291d15d-ac04-49e1-8c07-\
 96cd0bfe90f1"],
 
-Cell[CellGroupData[{
-
 Cell[BoxData[{
  RowBox[{
   RowBox[{
    RowBox[{"ClearAll", "[", 
     RowBox[{
     "M4mtC", ",", "M4mt", ",", "characteristicPolynomial4mt", ",", 
-     "depressedQuartic4mt", ",", "rootsMT"}], "]"}], ";"}], 
-  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     "depressedQuartic4mt", ",", "rootsMT"}], "]"}], ";"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{
     RowBox[{"Define", " ", "real"}], "-", 
     RowBox[{"valued", " ", "and", " ", "complex"}], "-", 
     RowBox[{"valued", " ", 
-     FormBox[
-      TemplateBox[<|"boxes" -> FormBox[
-          SubscriptBox[
-           OverscriptBox["\[Rho]", "~"], "1"], TraditionalForm], 
-        "errors" -> {}, "input" -> "\\tilde\\rho_1", "state" -> "Boxes"|>,
-       "TeXAssistantTemplate"],
-      TraditionalForm], " ", "blocks"}]}], "*)"}]}], "\[IndentingNewLine]", 
+     RowBox[{"\[Rho]", "~", "_"}], "1", " ", "blocks"}]}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"M4mt", "=", 
-   RowBox[{"{", "\[IndentingNewLine]", 
+   RowBox[{"{", "\n", "\t", 
     RowBox[{
      RowBox[{"{", 
-      RowBox[{"P", ",", "C1", ",", "X1", ",", "X1"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"P", ",", "C1", ",", "X1", ",", "X1"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"C1", ",", "P", ",", "X1", ",", "X1"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"C1", ",", "P", ",", "X1", ",", "X1"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"X1", ",", "X1", ",", "P", ",", "C1"}], "}"}], ",", 
-     "\[IndentingNewLine]", 
+      RowBox[{"X1", ",", "X1", ",", "P", ",", "C1"}], "}"}], ",", "\n", "\t", 
+     
      RowBox[{"{", 
-      RowBox[{"X1", ",", "X1", ",", "C1", ",", "P"}], "}"}]}], 
-    "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", 
+      RowBox[{"X1", ",", "X1", ",", "C1", ",", "P"}], "}"}]}], "\n", "}"}]}], 
+  ";"}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{"M4mtC", "=", 
-    RowBox[{"{", "\[IndentingNewLine]", 
+    RowBox[{"{", "\n", "\t", 
      RowBox[{
       RowBox[{"{", 
        RowBox[{"P", ",", "C1", ",", 
         RowBox[{"Conjugate", "[", "X1", "]"}], ",", 
-        RowBox[{"Conjugate", "[", "X1", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "X1", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
        RowBox[{
         RowBox[{"Conjugate", "[", "C1", "]"}], ",", "P", ",", 
         RowBox[{"Conjugate", "[", "X1", "]"}], ",", 
-        RowBox[{"Conjugate", "[", "X1", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "X1", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
        RowBox[{"X1", ",", "X1", ",", "P", ",", 
-        RowBox[{"Conjugate", "[", "C1", "]"}]}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+        RowBox[{"Conjugate", "[", "C1", "]"}]}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
-       RowBox[{"X1", ",", "X1", ",", "C1", ",", "P"}], "}"}]}], 
-     "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", 
-  "\[IndentingNewLine]", 
+       RowBox[{"X1", ",", "X1", ",", "C1", ",", "P"}], "}"}]}], "\n", "}"}]}],
+    ";"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{"Solve", " ", "the", " ", "characteristic", " ", "equation"}], 
-   "*)"}]}], "\[IndentingNewLine]", 
+   "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"characteristicPolynomial4mt", "=", 
    RowBox[{"Det", "[", 
     RowBox[{"M4mt", "-", 
      RowBox[{"\[Alpha]", " ", 
-      RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], "]"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+      RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], "]"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"depressedQuartic4mt", "=", 
    RowBox[{
     RowBox[{"characteristicPolynomial4mt", "/.", " ", 
      RowBox[{"\[Alpha]", "->", 
-      RowBox[{"y", "+", "P"}]}]}], "//", "Expand"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+      RowBox[{"y", "+", "P"}]}]}], "//", "Expand"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{
     RowBox[{"Solve", "[", 
      RowBox[{
       RowBox[{"depressedQuartic4mt", "==", "0"}], ",", "y"}], "]"}], " ", "//",
-     " ", "FullSimplify"}], " ", "//", " ", "Simplify"}], 
-  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     " ", "FullSimplify"}], " ", "//", " ", "Simplify"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{
     RowBox[{
     "Verify", " ", "the", " ", "roots", " ", "against", " ", "the", " ", 
      "polynomial", " ", "with", " ", "real"}], "-", 
-    RowBox[{"valued", " ", "components"}]}], 
-   "*)"}]}], "\[IndentingNewLine]", 
+    RowBox[{"valued", " ", "components"}]}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"rootsMT", "=", 
-   RowBox[{"{", "\[IndentingNewLine]", 
+   RowBox[{"{", "\n", "\t", 
     RowBox[{
-     RowBox[{"-", "C1"}], ",", "\[IndentingNewLine]", 
-     RowBox[{"-", "C1"}], ",", "\[IndentingNewLine]", 
+     RowBox[{"-", "C1"}], ",", "\n", "\t", 
+     RowBox[{"-", "C1"}], ",", "\n", "\t", 
      RowBox[{"C1", "-", 
-      RowBox[{"2", " ", "X1"}]}], ",", "\[IndentingNewLine]", 
+      RowBox[{"2", " ", "X1"}]}], ",", "\n", "\t", 
      RowBox[{"C1", "+", 
-      RowBox[{"2", " ", "X1"}]}]}], "\[IndentingNewLine]", "}"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+      RowBox[{"2", " ", "X1"}]}]}], "\n", "}"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"Table", "[", 
    RowBox[{
@@ -1501,54 +1301,17 @@ Cell[BoxData[{
    3.985233782819565*^9}, 3.985239959342328*^9, {3.985240085871166*^9, 
    3.985240108079536*^9}, 
    3.985240208444194*^9},ExpressionUUID->"66dc4d60-e86a-4a4e-a74f-\
-fe7926c093b9"],
-
-Cell[BoxData[
- RowBox[{"{", 
-  RowBox[{
-   RowBox[{"{", 
-    RowBox[{"y", "\[Rule]", 
-     RowBox[{"-", "C1"}]}], "}"}], ",", 
-   RowBox[{"{", 
-    RowBox[{"y", "\[Rule]", 
-     RowBox[{"-", "C1"}]}], "}"}], ",", 
-   RowBox[{"{", 
-    RowBox[{"y", "\[Rule]", 
-     RowBox[{"C1", "-", 
-      RowBox[{"2", " ", "X1"}]}]}], "}"}], ",", 
-   RowBox[{"{", 
-    RowBox[{"y", "\[Rule]", 
-     RowBox[{"C1", "+", 
-      RowBox[{"2", " ", "X1"}]}]}], "}"}]}], "}"}]], "Output",
- CellChangeTimes->{
-  3.9653728728478823`*^9, 3.9653745400787*^9, 3.9653746499642982`*^9, {
-   3.9654416443603373`*^9, 3.965441674923826*^9}, {3.9654417369376583`*^9, 
-   3.965441741041901*^9}, 3.965443330558278*^9, 3.965809893905889*^9, 
-   3.985233806398498*^9},
- CellLabel->"Out[55]=",ExpressionUUID->"6be20577-55c0-4732-bee4-bb459f04ed5c"],
-
-Cell[BoxData[
- RowBox[{"{", 
-  RowBox[{"0", ",", "0", ",", "0", ",", "0"}], "}"}]], "Output",
- CellChangeTimes->{
-  3.9653728728478823`*^9, 3.9653745400787*^9, 3.9653746499642982`*^9, {
-   3.9654416443603373`*^9, 3.965441674923826*^9}, {3.9654417369376583`*^9, 
-   3.965441741041901*^9}, 3.965443330558278*^9, 3.965809893905889*^9, 
-   3.985233806399126*^9},
- CellLabel->"Out[57]=",ExpressionUUID->"0525c87b-22ab-4c23-bd76-8360ba1b238e"]
-}, Open  ]]
+fe7926c093b9"]
 }, Closed]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
-Cell["Asymmetric partition AAA|B configuration", "Section",
+Cell["Asymmetric partition AAA|B configuration (Eq. (55))", "Section",
  CellChangeTimes->{{3.97010903440449*^9, 3.970109045145834*^9}, {
   3.985233708392303*^9, 3.985233715303042*^9}, {3.9852402936368303`*^9, 
   3.985240319668969*^9}},ExpressionUUID->"a0940dbb-522f-491c-b2e3-\
 7cfcb44a10b2"],
-
-Cell[CellGroupData[{
 
 Cell[BoxData[{
  RowBox[{
@@ -1556,51 +1319,42 @@ Cell[BoxData[{
    RowBox[{"ClearAll", "[", 
     RowBox[{
     "M4a", ",", "characteristicPolynomial4a", ",", "depressedQuartic4a"}], 
-    "]"}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    "]"}], ";"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{
-    RowBox[{"Define", " ", "real"}], "-", 
+    RowBox[{"Define", " ", "the", " ", "real"}], "-", 
     RowBox[{"valued", " ", 
-     FormBox[
-      TemplateBox[<|"boxes" -> FormBox[
-          SubscriptBox[
-           OverscriptBox["\[Rho]", "~"], "1"], TraditionalForm], 
-        "errors" -> {}, "input" -> "\\tilde\\rho_1", "state" -> "Boxes"|>,
-       "TeXAssistantTemplate"],
-      TraditionalForm], " ", "block"}]}], "*)"}]}], "\[IndentingNewLine]", 
+     RowBox[{"\[Rho]", "~", "_"}], "1", " ", "block"}]}], "*)"}]}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{"M4a", "=", 
-    RowBox[{"{", "\[IndentingNewLine]", 
+    RowBox[{"{", "\n", "\t", 
      RowBox[{
       RowBox[{"{", 
-       RowBox[{"P", ",", "X", ",", "X", ",", "X"}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+       RowBox[{"P", ",", "X", ",", "X", ",", "X"}], "}"}], ",", "\n", "\t", 
       RowBox[{"{", 
-       RowBox[{"X", ",", "P", ",", "C32", ",", "C31"}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+       RowBox[{"X", ",", "P", ",", "C32", ",", "C31"}], "}"}], ",", "\n", 
+      "\t", 
       RowBox[{"{", 
-       RowBox[{"X", ",", "C32", ",", "P", ",", "C21"}], "}"}], ",", 
-      "\[IndentingNewLine]", 
+       RowBox[{"X", ",", "C32", ",", "P", ",", "C21"}], "}"}], ",", "\n", 
+      "\t", 
       RowBox[{"{", 
-       RowBox[{"X", ",", "C31", ",", "C21", ",", "P"}], "}"}]}], 
-     "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", 
-  "\[IndentingNewLine]", 
+       RowBox[{"X", ",", "C31", ",", "C21", ",", "P"}], "}"}]}], "\n", 
+     "}"}]}], ";"}], "\n", "\n", 
   RowBox[{"(*", 
    RowBox[{"Solve", " ", "the", " ", "characteristic", " ", "equation"}], 
-   "*)"}]}], "\[IndentingNewLine]", 
+   "*)"}]}], "\n", 
  RowBox[{
   RowBox[{"characteristicPolynomial4a", "=", 
    RowBox[{"Det", "[", 
     RowBox[{"M4a", "-", 
      RowBox[{"\[Alpha]", " ", 
-      RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], "]"}]}], 
-  ";"}], "\[IndentingNewLine]", 
+      RowBox[{"IdentityMatrix", "[", "4", "]"}]}]}], "]"}]}], ";"}], "\n", 
  RowBox[{"depressedQuartic4a", "=", 
   RowBox[{
    RowBox[{"characteristicPolynomial4a", "/.", " ", 
     RowBox[{"\[Alpha]", "->", 
-     RowBox[{"y", "+", "P"}]}]}], "//", "Expand"}]}], "\[IndentingNewLine]", 
+     RowBox[{"y", "+", "P"}]}]}], "//", "Expand"}]}], "\n", 
  RowBox[{
   RowBox[{"Solve", "[", 
    RowBox[{
@@ -1615,59 +1369,14 @@ Cell[BoxData[{
    3.98523363615245*^9, 3.9852336793133173`*^9}, 3.985233734441654*^9, {
    3.98523998374384*^9, 3.985240080726308*^9}, {3.9852402859654922`*^9, 
    3.985240305463175*^9}},ExpressionUUID->"34733a0a-fed8-4887-9510-\
-5bdf82ce83cc"],
-
-Cell[BoxData[
- RowBox[{
-  RowBox[{
-   SuperscriptBox["C21", "2"], " ", 
-   SuperscriptBox["X", "2"]}], "-", 
-  RowBox[{"2", " ", "C21", " ", "C31", " ", 
-   SuperscriptBox["X", "2"]}], "+", 
-  RowBox[{
-   SuperscriptBox["C31", "2"], " ", 
-   SuperscriptBox["X", "2"]}], "-", 
-  RowBox[{"2", " ", "C21", " ", "C32", " ", 
-   SuperscriptBox["X", "2"]}], "-", 
-  RowBox[{"2", " ", "C31", " ", "C32", " ", 
-   SuperscriptBox["X", "2"]}], "+", 
-  RowBox[{
-   SuperscriptBox["C32", "2"], " ", 
-   SuperscriptBox["X", "2"]}], "-", 
-  RowBox[{"2", " ", "C21", " ", "C31", " ", "C32", " ", "y"}], "-", 
-  RowBox[{"2", " ", "C21", " ", 
-   SuperscriptBox["X", "2"], " ", "y"}], "-", 
-  RowBox[{"2", " ", "C31", " ", 
-   SuperscriptBox["X", "2"], " ", "y"}], "-", 
-  RowBox[{"2", " ", "C32", " ", 
-   SuperscriptBox["X", "2"], " ", "y"}], "-", 
-  RowBox[{
-   SuperscriptBox["C21", "2"], " ", 
-   SuperscriptBox["y", "2"]}], "-", 
-  RowBox[{
-   SuperscriptBox["C31", "2"], " ", 
-   SuperscriptBox["y", "2"]}], "-", 
-  RowBox[{
-   SuperscriptBox["C32", "2"], " ", 
-   SuperscriptBox["y", "2"]}], "-", 
-  RowBox[{"3", " ", 
-   SuperscriptBox["X", "2"], " ", 
-   SuperscriptBox["y", "2"]}], "+", 
-  SuperscriptBox["y", "4"]}]], "Output",
- CellChangeTimes->{
-  3.970109167347432*^9, 3.9852336266111317`*^9, {3.985233667562207*^9, 
-   3.985233680142417*^9}, 3.985233734742633*^9, {3.985239976433239*^9, 
-   3.985239988522868*^9}},
- CellLabel->
-  "Out[212]=",ExpressionUUID->"935cfb5b-400e-43de-a98e-8436e0742be3"]
-}, Open  ]]
+5bdf82ce83cc"]
 }, Closed]]
 }, Open  ]]
 },
 WindowSize->{1915.5, 1055.25},
 WindowMargins->{{-2.25, Automatic}, {Automatic, -22.5}},
 Magnification:>1. Inherited,
-FrontEndVersion->"14.1 for Linux x86 (64-bit) (July 16, 2024)",
+FrontEndVersion->"15.0 for Linux x86 (64-bit) (May 19, 2026)",
 StyleDefinitions->"Default.nb",
 ExpressionUUID->"2146c4d0-646c-4120-b9be-36519372af45"
 ]
@@ -1683,65 +1392,47 @@ CellTagsIndex->{}
 (*NotebookFileOutline
 Notebook[{
 Cell[CellGroupData[{
-Cell[576, 22, 1660, 23, 96, "Title",ExpressionUUID->"99848752-7c19-47fc-9c33-3e4b812559ad"],
-Cell[2239, 47, 1809, 27, 33, "Text",ExpressionUUID->"956767fd-a3a9-4bcc-afa6-09632a6b7c51"],
+Cell[576, 22, 1660, 23, 70, "Title",ExpressionUUID->"99848752-7c19-47fc-9c33-3e4b812559ad"],
+Cell[2239, 47, 2251, 33, 70, "Text",ExpressionUUID->"956767fd-a3a9-4bcc-afa6-09632a6b7c51"],
 Cell[CellGroupData[{
-Cell[4073, 78, 1710, 23, 65, "Section",ExpressionUUID->"1f824c00-aae2-413d-82e6-92cdc37dcbf3"],
-Cell[CellGroupData[{
-Cell[5808, 105, 5948, 154, 481, "Input",ExpressionUUID->"04642f6f-a6cf-4d54-94ba-f9b0ee164fd7"],
-Cell[11759, 261, 237, 4, 33, "Output",ExpressionUUID->"a9242b91-8da2-4eb7-973c-4e5e2f53f2cb"]
-}, Open  ]]
+Cell[4515, 84, 1735, 25, 70, "Section",ExpressionUUID->"1f824c00-aae2-413d-82e6-92cdc37dcbf3"],
+Cell[6253, 111, 5433, 143, 70, "Input",ExpressionUUID->"04642f6f-a6cf-4d54-94ba-f9b0ee164fd7"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[12045, 271, 765, 13, 65, "Section",ExpressionUUID->"b46024b3-6a92-45a2-ad87-0099c9403523"],
+Cell[11723, 259, 775, 13, 70, "Section",ExpressionUUID->"b46024b3-6a92-45a2-ad87-0099c9403523"],
+Cell[12501, 274, 2282, 60, 70, "Input",ExpressionUUID->"87bdd753-7170-49da-b080-885de2627fc6"],
 Cell[CellGroupData[{
-Cell[12835, 288, 2677, 69, 231, "Input",ExpressionUUID->"87bdd753-7170-49da-b080-885de2627fc6"],
-Cell[15515, 359, 3106, 80, 73, "Output",ExpressionUUID->"df91f237-ece4-4103-91ac-2d73b96db363"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[18658, 444, 166, 3, 53, "Subsection",ExpressionUUID->"59531b94-06ba-4421-99f5-f6d07704b8ce"],
-Cell[18827, 449, 8080, 203, 608, "Input",ExpressionUUID->"0ac8cacb-cfb9-489e-95be-2bec3876b069"]
+Cell[14808, 338, 177, 3, 70, "Subsection",ExpressionUUID->"59531b94-06ba-4421-99f5-f6d07704b8ce"],
+Cell[14988, 343, 7400, 189, 70, "Input",ExpressionUUID->"0ac8cacb-cfb9-489e-95be-2bec3876b069"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[26944, 657, 216, 4, 37, "Subsection",ExpressionUUID->"6b5de65f-f89e-4fe6-9a78-49065a2e5b09"],
-Cell[27163, 663, 6935, 183, 608, "Input",ExpressionUUID->"b1f27e3b-f1a6-46b6-822d-564db19e5bda"]
+Cell[22425, 537, 227, 4, 70, "Subsection",ExpressionUUID->"6b5de65f-f89e-4fe6-9a78-49065a2e5b09"],
+Cell[22655, 543, 6252, 168, 70, "Input",ExpressionUUID->"b1f27e3b-f1a6-46b6-822d-564db19e5bda"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[34135, 851, 436, 9, 37, "Subsection",ExpressionUUID->"eb3f7f92-5237-4f12-9660-db82e7db4121"],
-Cell[CellGroupData[{
-Cell[34596, 864, 6159, 172, 608, "Input",ExpressionUUID->"4f6366d3-f005-48f0-8f61-633b7b5bc7cc"],
-Cell[40758, 1038, 392, 9, 33, "Output",ExpressionUUID->"545d0d10-2962-4bc4-a123-a046f9bf5eae"]
-}, Open  ]]
+Cell[28944, 716, 447, 9, 70, "Subsection",ExpressionUUID->"eb3f7f92-5237-4f12-9660-db82e7db4121"],
+Cell[29394, 727, 5476, 157, 70, "Input",ExpressionUUID->"4f6366d3-f005-48f0-8f61-633b7b5bc7cc"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[41199, 1053, 177, 3, 37, "Subsection",ExpressionUUID->"e429c160-f220-4553-bd61-74ba243e04f4"],
-Cell[41379, 1058, 5436, 144, 603, "Input",ExpressionUUID->"9207e73c-b157-492f-ab9e-42c25016aa68"]
+Cell[34907, 889, 188, 3, 70, "Subsection",ExpressionUUID->"e429c160-f220-4553-bd61-74ba243e04f4"],
+Cell[35098, 894, 4750, 128, 70, "Input",ExpressionUUID->"9207e73c-b157-492f-ab9e-42c25016aa68"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[46852, 1207, 622, 11, 37, "Subsection",ExpressionUUID->"8bd2f2d3-8561-402e-b4f5-92b36aedd583"],
-Cell[CellGroupData[{
-Cell[47499, 1222, 4612, 118, 594, "Input",ExpressionUUID->"5e21733c-c4f5-4e2a-9e7b-fd23488170bb"],
-Cell[52114, 1342, 905, 22, 33, "Output",ExpressionUUID->"5c99bd1c-f3a8-481a-b1e5-5153292941ec"]
-}, Open  ]]
+Cell[39885, 1027, 633, 11, 70, "Subsection",ExpressionUUID->"8bd2f2d3-8561-402e-b4f5-92b36aedd583"],
+Cell[40521, 1040, 5422, 143, 70, "Input",ExpressionUUID->"5e21733c-c4f5-4e2a-9e7b-fd23488170bb"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[53068, 1370, 418, 8, 37, "Subsection",ExpressionUUID->"8291d15d-ac04-49e1-8c07-96cd0bfe90f1"],
-Cell[CellGroupData[{
-Cell[53511, 1382, 4632, 121, 599, "Input",ExpressionUUID->"66dc4d60-e86a-4a4e-a74f-fe7926c093b9"],
-Cell[58146, 1505, 811, 22, 34, "Output",ExpressionUUID->"6be20577-55c0-4732-bee4-bb459f04ed5c"],
-Cell[58960, 1529, 437, 8, 33, "Output",ExpressionUUID->"0525c87b-22ab-4c23-bd76-8360ba1b238e"]
-}, Open  ]]
+Cell[45980, 1188, 443, 8, 70, "Subsection",ExpressionUUID->"8291d15d-ac04-49e1-8c07-96cd0bfe90f1"],
+Cell[46426, 1198, 3946, 105, 70, "Input",ExpressionUUID->"66dc4d60-e86a-4a4e-a74f-fe7926c093b9"]
 }, Closed]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[59458, 1544, 281, 4, 65, "Section",ExpressionUUID->"a0940dbb-522f-491c-b2e3-7cfcb44a10b2"],
-Cell[CellGroupData[{
-Cell[59764, 1552, 2490, 65, 291, "Input",ExpressionUUID->"34733a0a-fed8-4887-9510-5bdf82ce83cc"],
-Cell[62257, 1619, 1496, 42, 33, "Output",ExpressionUUID->"935cfb5b-400e-43de-a98e-8436e0742be3"]
-}, Open  ]]
+Cell[50421, 1309, 292, 4, 70, "Section",ExpressionUUID->"a0940dbb-522f-491c-b2e3-7cfcb44a10b2"],
+Cell[50716, 1315, 2057, 56, 70, "Input",ExpressionUUID->"34733a0a-fed8-4887-9510-5bdf82ce83cc"]
 }, Closed]]
 }, Open  ]]
 }
 ]
 *)
 
+(* End of internal cache information *)
