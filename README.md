@@ -47,19 +47,19 @@ Cells marked "Extra" are auxiliary checks and are not needed for the figures. Ev
 
 The following errors in Phys. Rev. D 114, 125009 (2026) do not affect any result. The notebooks use the correct expressions.
 
-- **Eq. (49)**: the last term inside the maximum should read $-sr\,X^+_{\sqrt{L^2+x^2}}$.
-- **Table I**: for the AABB configuration, the relative error $|1-\tilde{\mathcal N}^{(2)}_{X_{ij}=X^+_{ij}}/\tilde{\mathcal N}^{(2)}|$ is $10^{-17}$ (not $10^{-13}$), so the bound in the caption is $\le 10^{-17}$.
-- **Appendix D**: the printed index formula holds only for an odd number of detectors $N$. For the labeling of Fig. 16 and any $N$, $k(i,j)=\max\{(i-N_B)-j,\ j-(i-N_B)+1\}$.
+- **Eq. (49)**: the last term inside the maximum should read $`-sr\,X^+_{\sqrt{L^2+x^2}}`$.
+- **Table I**: for the AABB configuration, the relative error $`|1-\tilde{\mathcal N}^{(2)}_{X_{ij}=X^+_{ij}}/\tilde{\mathcal N}^{(2)}|`$ is $`10^{-17}`$ (not $`10^{-13}`$), so the bound in the caption is $`\le 10^{-17}`$.
+- **Appendix D**: the printed index formula holds only for an odd number of detectors $`N`$. For the labeling of Fig. 16 and any $`N`$, $`k(i,j)=\max\{(i-N_B)-j,\ j-(i-N_B)+1\}`$.
 
 ## Supplementary material
 
 The animations are made by the two "Extra" animation cells of `main_analysis.nb`. Click a preview for the video.
 
-**Three detectors:** the leading-order negativity $\tilde{\mathcal N}^{(2)}$ (as in Fig. 3) as the energy gap varies over $\Omega T = 19$–$30$, on a fixed logarithmic color scale. Gray means no harvesting.
+**Three detectors:** the leading-order negativity $`\tilde{\mathcal N}^{(2)}`$ (as in Fig. 3) as the energy gap varies over $`19 \le \Omega T \le 30`$, on a fixed logarithmic color scale. Gray means no harvesting.
 
 <p align="center"><a href="supplementary/three_detectors_animated.mp4"><img src="supplementary/three_detectors_animated.gif" width="400"></a></p>
 
-**Compactified polynomial switching:** the comparison of Fig. 14 as the differentiability class $\delta$ varies from 0 to 30.
+**Compactified polynomial switching:** the comparison of Fig. 14 as the differentiability class $`\delta`$ varies from 0 to 30.
 
 <p align="center"><a href="supplementary/cp_switching_animated.mp4"><img src="supplementary/cp_switching_animated.gif" width="700"></a></p>
 
